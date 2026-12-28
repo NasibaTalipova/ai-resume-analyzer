@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const demo={exports:{}};
+new Function('module','exports',script)(demo,demo.exports);
+const {compare}=demo.exports;
+assert.equal(compare('Python SQL','Python SQL Docker').coverage,66.7);assert.equal(compare('JavaScript','Java').coverage,0);assert.equal(compare('x','communication').coverage,null);assert.equal(compare('nextXjs','next.js').coverage,0);
+console.log('Demo assertions passed');
